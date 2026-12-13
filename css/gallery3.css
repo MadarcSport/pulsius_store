@@ -1,0 +1,230 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f9f9f9;
+  margin: 0;
+  padding: 0;
+}
+
+h1 {
+  margin: 20px 0;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.gallery {
+  background: white;
+  border-radius: 10px;
+  padding: 10px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.main-image img {
+  width: 60%;
+  border-radius: 10px;
+  object-fit: contain;   /* shows full image, keeps proportions */
+}
+
+.thumbnails {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 10px;
+}
+
+.thumbnails img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.thumbnails img:hover {
+  transform: scale(1.1);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+audio {
+  width: 90%;
+  margin-top: 10px;
+  border-radius: 5px;
+}
+
+.product-info {
+  margin-top: 10px;
+}
+
+.product-info .title {
+  font-weight: bold;
+  margin: 5px 0;
+}
+
+.product-info .price {
+  color: #e63946;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.product-info .description {
+  margin: 5px 0;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+
+    /* AUCTION BOX  */
+
+.auction-box {
+  width: 380px;
+  margin: 20px auto;
+  padding: 20px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  font-family: Arial, sans-serif;
+}
+
+.auction-box h2 {
+  margin-top: 0;
+  text-align: center;
+}
+
+.current-bid {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.bid-history h3 {
+  margin-bottom: 5px;
+}
+
+.bid-history ul {
+  list-style: none;
+  padding: 0;
+}
+
+.bid-history li {
+  background: #f4f4f4;
+  padding: 8px;
+  margin: 5px 0;
+  border-radius: 5px;
+  font-size: 15px;
+}
+
+.bid-form {
+  display: flex;
+  flex-direction: column;
+  margin-top: 15px;
+}
+
+.bid-form input {
+  margin: 5px 0;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.bid-form button {
+  margin-top: 10px;
+  padding: 10px;
+  background: #28a745;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.2s;
+}
+
+.bid-form button:hover {
+  background: #218838;
+}
+
+    /* AUCTION BOX  end */
+
+    
+    /* socialMdiaMia3 css banner*/
+
+.banner {
+  position: relative;
+  width: 100%;
+  height: 380px;     /* adjust height if needed */
+  overflow: hidden;
+}
+
+.banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  position:static;
+}
+
+/* Text Overlay */
+.banner-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 36px;
+  font-weight: bold;
+  text-shadow: 0 4px 10px rgba(0,0,0,0.6);
+  text-align: center;
+  padding: 10px 20px;
+}
+
+/* socialMdiaMia3 css banner end*/
+
+/* TOP MENU BAR */
+.top-menu {
+  width: 100%;
+  background: #222;
+  padding: 12px 0;
+  position: sticky;   /* stays at the top when scrolling */
+  top: 0;
+  z-index: 1000;
+}
+
+.top-menu ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  gap: 30px;
+}
+
+.top-menu li {
+  display: inline-block;
+}
+
+.top-menu a {
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.top-menu a:hover {
+  color: #ffcc00;
+  text-shadow: 0 0 5px rgba(255,255,0,0.7);
+}
+
+/* TOP MENU BAR end*/
+
+
+

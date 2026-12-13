@@ -1,0 +1,106 @@
+.wooden-cart-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 30px;
+  border: 0.75px solid #ffb300;
+  border-radius: 25px;
+  background: linear-gradient(to bottom, #fac903, hsl(50, 95%, 71%));
+  box-shadow:
+    inset 0 5px 10px rgba(255, 255, 255, 0.5),
+    inset 0 -5px 10px rgba(0, 0, 0, 0.2),
+    0 5px 15px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transform: perspective(600px) rotateX(5deg);
+  transform-style: preserve-3d;
+  margin-top: 15px;
+}
+
+.wooden-cart-button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.1) 25%,
+    transparent 25%,
+    transparent 75%,
+    rgba(255, 255, 255, 0.1) 75%
+  );
+  background-size: 10px 10px;
+  opacity: 0;
+  border-radius: 25px;
+  transition: all 0.4s ease;
+  transform: translateZ(-1px);
+}
+
+.wooden-cart-icon,
+.wooden-cart-button__icon {
+  width: 50px;
+  height: 50px;
+  flex: none;
+  margin-right: 10px;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transform: translateZ(10px);
+}
+
+.wooden-cart-icon {
+  object-fit: contain;
+}
+
+.wooden-cart-button__icon {
+  background: url("/img/cart-icon.png") center / contain no-repeat;
+}
+
+.wooden-cart-label,
+.wooden-cart-button__text {
+  position: relative;
+  z-index: 1;
+  color: #342f2d;
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  font-size: 16px;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transform: translateZ(10px);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.wooden-cart-button:hover {
+  transform: perspective(500px) rotateX(0deg) translateY(-3px);
+  box-shadow:
+    inset 0 6px 12px rgba(255, 255, 255, 0.6),
+    inset 0 -6px 12px rgba(0, 0, 0, 0.25),
+    0 8px 20px rgba(0, 0, 0, 0.35);
+  background: linear-gradient(to bottom, #ffc400, #fac903);
+}
+
+.wooden-cart-button:hover .wooden-cart-icon,
+.wooden-cart-button:hover .wooden-cart-button__icon {
+  transform: translateZ(15px) scale(1.8) rotate(32deg);
+  filter: drop-shadow(0 2px 2px rgba(255, 255, 255, 0.3));
+}
+
+.wooden-cart-button:hover .wooden-cart-label,
+.wooden-cart-button:hover .wooden-cart-button__text {
+  transform: translateZ(10px) translateX(0);
+  text-shadow: 0 2px 4px rgba(255, 255, 255, 0.3);
+  color: #2f1a1a;
+  -webkit-text-stroke: 0.2px rgb(255, 166, 1);
+  font-size: 18px;
+}
+
+.wooden-cart-button:active .wooden-cart-icon,
+.wooden-cart-button:active .wooden-cart-button__icon {
+  transform: translateZ(5px) scale(0.9) rotate(-5deg);
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.2));
+}
+
+.wooden-cart-button:active .wooden-cart-label,
+.wooden-cart-button:active .wooden-cart-button__text {
+  transform: translateZ(5px) translateY(1px);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}

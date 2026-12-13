@@ -1,0 +1,429 @@
+body {
+  font-family: Arial, sans-serif;
+  /* background: #ffffff; */
+  background: #f4f6f8;
+  /* background: radial-gradient(180deg, #65a9e3 50%, #49d9f60b 50%, #ffffff 50%); */
+  margin: 0;
+  padding: 0;
+}
+
+h1 {
+  margin: 20px 0;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 20px;
+}
+
+.gallery {
+  background: linear-gradient(
+    70deg,
+    #ebebeb24 10%,
+    #49d9f60b 50%,
+    #ffffff 100%
+  );
+  /* background: linear-gradient(160deg, #1f3f5b 0%, #c4e1f7 50%, #f2f7fb 100%); */
+  font-family: "Noto Serif SC", serif;
+  border: 3px solid rgba(255, 255, 255, 0.874);
+  border-radius: 20px;
+  padding: 12px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(22, 34, 51, 0.08);
+  overflow: hidden;
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.gallery:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(22, 34, 51, 0.14);
+}
+
+/*MAIN IMAGE SWAP*/
+.main-image {
+  width: 100%;
+  aspect-ratio: 8 / 7;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #ffffff; /* fallback background color */
+  cursor: pointer;
+}
+
+.main-image img,
+.main-image video.loop {
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+  object-fit: contain;
+  transition: transform 350ms ease;
+}
+
+/* Hover image is hidden by default */
+.main-image img.hover {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+
+/* Show hover image on mouse-over */
+.main-image:hover img.hover {
+  opacity: 1;
+}
+
+.main-image video.loop {
+  position: absolute;
+  inset: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .main-image video.loop {
+    display: none;
+  }
+}
+
+/*MAIN IMAGE SWAP END*/
+
+.thumbnails {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.thumbnails button {
+  display: flex;
+  padding: 3px;
+  border: 2px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  cursor: pointer;
+  transition:
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.thumbnails button:hover {
+  transform: translateY(-2px);
+}
+
+.thumbnails button.thumbnail-active {
+  border-color: #e3a800;
+}
+
+.thumbnails img {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 6px;
+  transition: box-shadow 180ms ease;
+}
+
+.thumbnails img:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+audio {
+  width: 90%;
+  margin-top: 10px;
+  border-radius: 5px;
+}
+
+.product-info {
+  margin-top: 14px;
+  padding: 4px 8px 8px;
+  text-align: left;
+}
+
+.product-info .title {
+  font-size: 1.15rem;
+  line-height: 1.25;
+  font-weight: 750;
+  color: #172033;
+  margin: 0 0 8px;
+}
+
+.product-info .price {
+  color: #172033;
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin: 0;
+}
+
+.product-info .description {
+  min-height: 3.3em;
+  margin: 0 0 14px;
+  color: #667085;
+  line-height: 1.65;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+.product-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid #edf0f3;
+  padding-top: 14px;
+}
+
+.product-actions .wooden-cart-button {
+  margin-top: 0;
+  padding: 2px 12px 2px 6px;
+  transform: none;
+}
+
+.product-actions .wooden-cart-button__text {
+  font-family: "Noto Serif SC", serif;
+}
+
+.product-actions .wooden-cart-button:hover {
+  transform: translateY(-3px);
+}
+
+.product-actions .wooden-cart-icon {
+  width: 42px;
+  height: 42px;
+  margin-right: 6px;
+}
+
+@media (max-width: 640px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    padding: 20px 14px;
+  }
+
+  .product-actions .wooden-cart-button {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+/* TOP MENU BAR */
+.top-menu {
+  width: 100%;
+  background: #222;
+  padding: 12px 0;
+  position: sticky; /* stays at the top when scrolling */
+  top: 0;
+  z-index: 1000;
+}
+
+.top-menu ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  gap: 30px;
+}
+
+.top-menu li {
+  display: inline-block;
+}
+
+.top-menu a {
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.top-menu a:hover {
+  color: #ffcc00;
+  text-shadow: 0 0 5px rgba(255, 255, 0, 0.7);
+}
+
+/* TOP MENU BAR end*/
+
+/* #TOP BANNER START*/
+
+.banner {
+  position: relative;
+  width: 100%;
+  height: 480px; /* adjust height if needed */
+  overflow: hidden;
+  aspect-ratio: 16 / 9; /* keeps 16:9 ratio */
+}
+
+.banner .overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(1, 115, 176, 0.3),
+    rgba(2, 97, 174, 0.6)
+  );
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* Text above overlay */
+.banner-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  color: white;
+}
+
+.banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  position: static;
+}
+
+/* Banner video */
+/* Default (mobile) height */
+.banner {
+  height: 40vh; /* or whatever your current height is */
+  position: relative;
+  overflow: hidden;
+}
+
+/* Desktop version */
+@media (min-width: 1024px) {
+  .banner {
+    height: 70vh; /* increase this to make it taller */
+  }
+}
+.banner video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* fill container */
+  object-position: bottom; /* show bottom part of the video */
+
+  display: block;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 60%;
+}
+
+/* Text Overlay */
+.banner-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: rgb(255, 179, 0);
+  font-size: 48px;
+  text-shadow: 3px 5px 3px rgba(0, 0, 0, 0.6);
+  text-align: center;
+  padding: 10px 20px;
+  -webkit-text-stroke: 1.4px rgb(240, 240, 240);
+  /*GOOGLE FONT*/
+  font-family: "Permanent Marker", cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* TOP BANNER end*/
+
+/* TWO COLUM SECTION */
+
+.image-text-section {
+  display: flex;
+  align-items: center; /* vertically center content */
+  gap: 30px;
+  padding: 40px 20px;
+  max-width: 1200px;
+  margin: 30px auto;
+}
+
+/* Image container */
+.image-container {
+  position: relative;
+  flex-shrink: 0; /* prevent shrinking */
+  max-width: 500px;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+/* Image */
+.image-container img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.5s ease; /* smooth zoom on hover */
+}
+
+/* Gradient overlay */
+.image-container .overlay {
+  position: absolute;
+  inset: 0; /* top:0; left:0; right:0; bottom:0; */
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.2),
+    rgba(0, 0, 0, 0.6)
+  );
+  pointer-events: none; /* allow clicks on image */
+  transition: background 0.3s ease;
+  opacity: 0%;
+}
+
+/* Hover effect on image */
+.image-container:hover img {
+  transform: scale(1.05); /* slight zoom on hover */
+}
+
+/* Optional: change gradient on hover */
+.image-container:hover .overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.1),
+    rgba(0, 0, 0, 0.5)
+  );
+}
+
+/* Text styling */
+.text-container {
+  flex: 1;
+}
+
+.text-container h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+.text-container p {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+/* Responsive: stack on mobile */
+@media (max-width: 768px) {
+  .image-text-section {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .image-container {
+    max-width: 100%;
+  }
+
+  .text-container {
+    margin-top: 20px;
+  }
+}
+
+/* TWO COLUM SECTION END */
