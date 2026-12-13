@@ -23,8 +23,8 @@ export const products: Product[] = [
     loopImage: { src: "/img/can-citrus-loop.webm", alt: "柑橘抹茶茶饮动画" },
     thumbnails: [
       { src: "/img/NewCanBack0001.jpg", alt: "柑橘抹茶茶饮" },
-      { src: "/img/citrus0101.jpg", alt: "柑橘" },
-      { src: "/img/holdingCitrus1.jpg", alt: "手持柑橘抹茶茶饮" },
+      { src: "/img/pulsius-citrus-lifestyle.jpg", alt: "柑橘抹茶茶饮生活场景" },
+      { src: "/img/pulsius-citrus-white-splash.jpg", alt: "柑橘抹茶茶饮飞溅画面" },
     ],
   },
   {
@@ -36,7 +36,8 @@ export const products: Product[] = [
     loopImage: { src: "/img/can-pineapple-loop.webm", alt: "菠萝姜黄茶动画" },
     thumbnails: [
       { src: "/img/NewCanBack0002.jpg", alt: "菠萝姜黄茶" },
-      { src: "/img/teaBagCitrus01.jpg", alt: "茶包" },
+      { src: "/img/pulsius-pineapple-turmeric-lifestyle.jpg", alt: "菠萝姜黄茶生活场景" },
+      { src: "/img/pulsius-pineapple-turmeric-white-splash.jpg", alt: "菠萝姜黄茶飞溅画面" },
     ],
   },
   {
@@ -48,6 +49,8 @@ export const products: Product[] = [
     loopImage: { src: "/img/can-mango-loop.webm", alt: "芒果生姜茶动画" },
     thumbnails: [
       { src: "/img/NewCanBack0003.jpg", alt: "芒果生姜茶" },
+      { src: "/img/pulsius-mango-ginger-lifestyle.jpg", alt: "芒果生姜茶生活场景" },
+      { src: "/img/pulsius-mango-ginger-white-splash.jpg", alt: "芒果生姜茶飞溅画面" },
     ],
   },
 ];

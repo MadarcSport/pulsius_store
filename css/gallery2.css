@@ -1,6 +1,7 @@
 body {
   font-family: Arial, sans-serif;
   /* background: #ffffff; */
+  /* background: #212121; */
   background: #f4f6f8;
   /* background: radial-gradient(180deg, #65a9e3 50%, #49d9f60b 50%, #ffffff 50%); */
   margin: 0;
@@ -29,7 +30,7 @@ h1 {
   );
   /* background: linear-gradient(160deg, #1f3f5b 0%, #c4e1f7 50%, #f2f7fb 100%); */
   font-family: "Noto Serif SC", serif;
-  border: 3px solid rgba(255, 255, 255, 0.874);
+  border: 4px double rgba(208, 234, 253, 0.874);
   border-radius: 20px;
   padding: 12px;
   text-align: center;
